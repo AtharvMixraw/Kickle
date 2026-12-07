@@ -8,6 +8,8 @@
   --surface-container-highest: #353534;
   --primary: #36e27b;
   --outline: #859585;
+  --font-hanken: Arial, Helvetica, sans-serif;
+  --font-syne: Arial, Helvetica, sans-serif;
 }
 
 @theme inline {

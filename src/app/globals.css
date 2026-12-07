@@ -71,3 +71,24 @@ h4,
 .hard-shadow-white {
   box-shadow: 4px 4px 0 0 var(--foreground);
 }
+
+/* Desktop-only CSS parallax. The layer stays behind the readable hero content,
+   while mobile keeps the cheaper, more predictable normal scroll behavior. */
+.hero-parallax-frame {
+  isolation: isolate;
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero-parallax-layer {
+    background-attachment: fixed;
+    transform: scale(1.06);
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-parallax-layer {
+    background-attachment: scroll;
+    transform: none;
+  }
+}

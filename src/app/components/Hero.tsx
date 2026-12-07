@@ -3,7 +3,6 @@
 import Navbar from './Navbar';
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
-import Image from "next/image";
 import mainPageBackground from "../../../assets/main_page_bg.png";
 
 export default function Hero() {
@@ -21,14 +20,11 @@ export default function Hero() {
       <Navbar />
 
       <div className="mx-auto max-w-[92rem] px-3 pt-3 pb-8 sm:px-6 sm:pt-8 sm:pb-24 lg:px-8">
-        <div className="relative isolate grid min-h-[600px] overflow-hidden border-2 border-surface-container-highest sm:min-h-[660px] lg:grid-cols-12">
-          <Image
-            src={mainPageBackground}
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 92vw"
-            className="-z-20 object-cover object-[72%_center] opacity-80 sm:object-[66%_center]"
+        <div className="hero-parallax-frame relative isolate grid min-h-[600px] overflow-hidden border-2 border-surface-container-highest sm:min-h-[660px] lg:grid-cols-12">
+          <div
+            aria-hidden="true"
+            className="hero-parallax-layer absolute inset-[-8%] -z-20 bg-cover bg-[72%_center] bg-no-repeat opacity-80 sm:bg-[66%_center]"
+            style={{ backgroundImage: `url(${mainPageBackground.src})` }}
           />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/90 to-background/20" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-transparent to-background/25" />

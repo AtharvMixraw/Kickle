@@ -27,12 +27,12 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full bg-background border-b-2 border-surface-container-highest">
       <div className="max-w-[92rem] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="flex items-center justify-between h-24">
-          <Link href="/" className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center justify-between h-20 sm:h-24">
+          <Link href="/" className="flex items-center gap-3 shrink-0 min-w-0">
             <div className="flex items-center justify-center size-10 bg-primary text-black border-2 border-primary">
               <span className="font-bold">⚽</span>
             </div>
-            <span className="text-xl font-extrabold font-display tracking-tighter">
+            <span className="hidden sm:inline text-xl font-extrabold font-display tracking-tighter">
               Football Grid Challenge
             </span>
           </Link>

@@ -1,4 +1,5 @@
 import { createAuthClient } from "better-auth/react";
+import { magicLinkClient } from "better-auth/client/plugins";
 
 const resolvedBaseURL =
   process.env.NEXT_PUBLIC_BETTER_AUTH_URL ||
@@ -6,6 +7,7 @@ const resolvedBaseURL =
 
 export const authClient = createAuthClient({
   baseURL: resolvedBaseURL,
+  plugins: [magicLinkClient()],
 });
 
 export const { signIn, signOut, signUp, useSession } = authClient;

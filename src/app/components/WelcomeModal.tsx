@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import popupDisplay from "../../../assets/popup.png";
+import MagicLinkForm from "./MagicLinkForm";
 
 interface WelcomeModalProps {
   isOpen: boolean;
@@ -12,7 +12,6 @@ interface WelcomeModalProps {
 }
 
 export default function WelcomeModal({ isOpen, onClose }: WelcomeModalProps) {
-  const [isSigningIn, setIsSigningIn] = useState(false);
   const router = useRouter();
 
   const handleTryNow = () => {
@@ -20,17 +19,8 @@ export default function WelcomeModal({ isOpen, onClose }: WelcomeModalProps) {
     router.push("/dashboard");
   };
 
-  const handleSignIn = async () => {
-    setIsSigningIn(true);
-    try {
-      await authClient.signIn.social({
-        provider: "google",
-        callbackURL: "/dashboard",
-      });
-    } catch (error) {
-      console.error("Sign in failed:", error);
-      setIsSigningIn(false);
-    }
+  const handleGoogleSignIn = async () => {
+    await authClient.signIn.social({ provider: "google", callbackURL: "/dashboard" });
   };
 
   if (!isOpen) return null;
@@ -67,13 +57,7 @@ export default function WelcomeModal({ isOpen, onClose }: WelcomeModalProps) {
             Try Now (Anonymous)
           </button>
 
-          <button
-            onClick={handleSignIn}
-            disabled={isSigningIn}
-            className="w-full border-2 border-primary text-primary font-bold py-3 px-4 uppercase tracking-wider hover:bg-primary/10 disabled:opacity-50 transition-all"
-          >
-            {isSigningIn ? "Signing in..." : "Already have account? Sign In"}
-          </button>
+          <MagicLinkForm callbackURL="/dashboard" onGoogleSignIn={handleGoogleSignIn} onClose={onClose} />
         </div>
 
         <p className="text-xs text-outline mt-6 text-center">

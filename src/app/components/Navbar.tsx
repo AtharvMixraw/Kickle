@@ -3,12 +3,14 @@
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import MagicLinkForm from "./MagicLinkForm";
 
 export default function Navbar() {
   const { data: session } = authClient.useSession();
   const router = useRouter();
+  const [showSignIn, setShowSignIn] = useState(false);
 
   useEffect(() => {
     router.prefetch("/leaderboard");
@@ -90,7 +92,7 @@ export default function Navbar() {
                   <span className="sm:hidden">Anon</span>
                 </Link>
                 <button
-                  onClick={handleGoogleSignIn}
+                  onClick={() => setShowSignIn(true)}
                   className="flex items-center gap-2 bg-primary text-black px-6 py-2.5 font-bold font-display text-sm transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 hard-shadow"
                 >
                   <span className="hidden sm:inline">Sign In</span>
@@ -101,6 +103,14 @@ export default function Navbar() {
           </div>
         </div>
       </div>
+      {showSignIn && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 px-4" onClick={() => setShowSignIn(false)}>
+          <div className="w-full max-w-md border-2 border-primary bg-background p-6" onClick={(event) => event.stopPropagation()}>
+            <h2 className="mb-5 text-2xl font-extrabold text-primary">Sign in to Kickle</h2>
+            <MagicLinkForm callbackURL="/" onGoogleSignIn={handleGoogleSignIn} onClose={() => setShowSignIn(false)} />
+          </div>
+        </div>
+      )}
     </header>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import MagicLinkForm from "./MagicLinkForm";
 
 interface SignInPromptModalProps {
   isOpen: boolean;
@@ -16,19 +16,8 @@ export default function SignInPromptModal({
   score,
   callbackURL = "/leaderboard",
 }: SignInPromptModalProps) {
-  const [isSigningIn, setIsSigningIn] = useState(false);
-
-  const handleSignIn = async () => {
-    setIsSigningIn(true);
-    try {
-      await authClient.signIn.social({
-        provider: "google",
-        callbackURL,
-      });
-    } catch (error) {
-      console.error("Sign in failed:", error);
-      setIsSigningIn(false);
-    }
+  const handleGoogleSignIn = async () => {
+    await authClient.signIn.social({ provider: "google", callbackURL });
   };
 
   if (!isOpen) return null;
@@ -48,22 +37,8 @@ export default function SignInPromptModal({
           </p>
         </div>
 
-        <div className="space-y-3">
-          <button
-            onClick={handleSignIn}
-            disabled={isSigningIn}
-            className="w-full bg-primary text-background font-bold py-3 px-4 uppercase tracking-wider hover:bg-opacity-90 disabled:opacity-50 transition-all"
-          >
-            {isSigningIn ? "Signing in..." : "Sign In with Google"}
-          </button>
-
-          <button
-            onClick={onClose}
-            className="w-full border-2 border-outline text-on-background font-bold py-3 px-4 uppercase tracking-wider hover:border-primary hover:text-primary transition-all"
-          >
-            Skip for Now
-          </button>
-        </div>
+        <MagicLinkForm callbackURL={callbackURL} onGoogleSignIn={handleGoogleSignIn} onClose={onClose} />
+        <button onClick={onClose} className="mt-3 w-full border-2 border-outline text-on-background font-bold py-3 px-4 uppercase tracking-wider hover:border-primary hover:text-primary transition-all">Skip for Now</button>
 
         <p className="text-xs text-outline mt-4 text-center">
           You can always sign in later from the navbar to see the leaderboard.

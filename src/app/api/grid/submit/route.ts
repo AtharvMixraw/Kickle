@@ -199,7 +199,7 @@ export async function POST(request: NextRequest) {
       include: { answers: true },
     });
 
-    invalidateLeaderboardCache();
+    await invalidateLeaderboardCache();
 
     return NextResponse.json({
       submission: { ...submission, answers: evaluations },

@@ -16,7 +16,7 @@ import type { LeagueTier } from "@/lib/league";
 import Link from "next/link";
 
 export default function DashboardPage() {
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session } = authClient.useSession();
   const router = useRouter();
 
   // Grid data
@@ -58,11 +58,8 @@ export default function DashboardPage() {
   const hasCompletedGrid = Boolean(existingSubmission) || (!session?.user && anonymousSubmissionComplete);
 
   useEffect(() => {
-    if (isPending) return;
-
-    // Allow anonymous users to play
     fetchGrid();
-  }, [isPending]);
+  }, []);
 
   // Cleanup timer on unmount
   useEffect(() => {
@@ -264,12 +261,22 @@ export default function DashboardPage() {
     return existingSubmission.answers.find((a) => a.cellId === cell?.id);
   };
 
-  if (isPending || loading) {
-    return <LoadingScreen message="Loading dashboard" />;
-  }
-
   if (signingOut) {
     return <LoadingScreen message="Signing you out..." />;
+  }
+
+  if (loading && !grid) {
+    return (
+      <div className="min-h-screen bg-[#050505] text-white p-6 sm:p-10">
+        <div className="mx-auto max-w-6xl animate-pulse space-y-6">
+          <div className="h-8 w-48 rounded bg-white/10" />
+          <div className="h-24 rounded-2xl bg-white/10" />
+          <div className="grid grid-cols-3 gap-3 sm:gap-6">
+            {Array.from({ length: 9 }).map((_, index) => <div key={index} className="aspect-square rounded-xl bg-white/10" />)}
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (noGridAvailable) {

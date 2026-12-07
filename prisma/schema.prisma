@@ -118,6 +118,8 @@ model GridSubmission {
 
   // One attempt per user per grid day
   @@unique([userId, gridNumber])
+  @@index([userId])
+  @@index([gridNumber])
 }
 
 model CellAnswer {

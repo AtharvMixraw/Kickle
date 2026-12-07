@@ -1,51 +1,28 @@
 import type { LeagueTier } from "@/lib/league";
 
 export interface CachedLeaderboardEntry {
-  id: string;
-  name: string;
-  image: string | null;
-  totalScore: number;
-  gamesPlayed: number;
-  rank: number;
-  league: LeagueTier;
+  id: string; name: string; image: string | null; totalScore: number; gamesPlayed: number; rank: number; league: LeagueTier;
 }
 
-interface LeaderboardCacheStore {
-  expiresAt: number;
-  data: CachedLeaderboardEntry[];
+const cacheKey = "kickle:leaderboard:v1";
+
+async function command<T>(...parts: string[]): Promise<T | null> {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return null;
+  const response = await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify(parts), cache: "no-store" });
+  if (!response.ok) throw new Error(`Upstash request failed: ${response.status}`);
+  const payload = await response.json() as { result?: T };
+  return payload.result ?? null;
 }
 
-const globalForLeaderboardCache = globalThis as unknown as {
-  leaderboardCache?: LeaderboardCacheStore;
-};
-
-function getTtlMs(): number {
-  const raw = Number(process.env.LEADERBOARD_CACHE_TTL_MS ?? "30000");
-  return Number.isFinite(raw) && raw > 0 ? raw : 30000;
+export async function getLeaderboardCache(): Promise<CachedLeaderboardEntry[] | null> {
+  const value = await command<string>("GET", cacheKey);
+  return value ? JSON.parse(value) as CachedLeaderboardEntry[] : null;
 }
 
-export function getLeaderboardCache(): CachedLeaderboardEntry[] | null {
-  const cache = globalForLeaderboardCache.leaderboardCache;
-
-  if (!cache) {
-    return null;
-  }
-
-  if (Date.now() > cache.expiresAt) {
-    globalForLeaderboardCache.leaderboardCache = undefined;
-    return null;
-  }
-
-  return cache.data;
+export async function setLeaderboardCache(data: CachedLeaderboardEntry[]) {
+  await command("SET", cacheKey, JSON.stringify(data), "EX", process.env.LEADERBOARD_CACHE_TTL_SECONDS ?? "30");
 }
 
-export function setLeaderboardCache(data: CachedLeaderboardEntry[]) {
-  globalForLeaderboardCache.leaderboardCache = {
-    data,
-    expiresAt: Date.now() + getTtlMs(),
-  };
-}
-
-export function invalidateLeaderboardCache() {
-  globalForLeaderboardCache.leaderboardCache = undefined;
-}
+export async function invalidateLeaderboardCache() { await command("DEL", cacheKey); }

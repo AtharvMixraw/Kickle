@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const cachedLeaderboard = getLeaderboardCache();
+    const cachedLeaderboard = await getLeaderboardCache();
     if (cachedLeaderboard) {
       return NextResponse.json({ leaderboard: cachedLeaderboard, currentUserId: session.user.id });
     }
@@ -72,7 +72,7 @@ export async function GET(request: NextRequest) {
         league: getLeagueTier(entry.totalScore),
       }));
 
-    setLeaderboardCache(ranked);
+    await setLeaderboardCache(ranked);
 
     return NextResponse.json({ leaderboard: ranked, currentUserId: session.user.id });
   } catch (error) {

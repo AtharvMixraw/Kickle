@@ -28,24 +28,24 @@ export default function CTA() {
 
   return (
     <>
-      <section className="py-24 border-t-2 border-surface-container-highest bg-background">
+      <section className="py-14 sm:py-24 border-t-2 border-surface-container-highest bg-background">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-4xl sm:text-7xl font-extrabold mb-10 tracking-tighter leading-none">
+          <h2 className="text-4xl sm:text-7xl font-extrabold mb-8 sm:mb-10 tracking-tighter leading-none">
             Ready to prove your <span className="text-primary">ball knowledge</span>?
           </h2>
 
-          <div className="flex flex-col sm:flex-row justify-center gap-6">
+          <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-6">
             {session?.user ? (
               <>
                 <Link
                   href="/dashboard"
-                  className="h-16 px-12 bg-primary text-black text-xl font-extrabold transition-all hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0 active:translate-y-0 hard-shadow-white flex items-center justify-center"
+                  className="min-h-14 w-full px-5 sm:h-16 sm:w-auto sm:px-12 bg-primary text-black text-base sm:text-xl font-extrabold transition-all hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0 active:translate-y-0 hard-shadow-white flex items-center justify-center"
                 >
                   Play now - It&apos;s free
                 </Link>
                 <Link
                   href="/leaderboard"
-                  className="h-16 px-12 bg-background border-2 border-white text-white text-xl font-extrabold transition-all hover:bg-white hover:text-black flex items-center justify-center"
+                  className="min-h-14 w-full px-5 sm:h-16 sm:w-auto sm:px-12 bg-background border-2 border-white text-white text-base sm:text-xl font-extrabold transition-all hover:bg-white hover:text-black flex items-center justify-center"
                 >
                   Leaderboard
                 </Link>
@@ -54,13 +54,13 @@ export default function CTA() {
               <>
                 <button
                   onClick={handleGoogleSignIn}
-                  className="h-16 px-12 bg-primary text-black text-xl font-extrabold transition-all hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0 active:translate-y-0 hard-shadow-white"
+                  className="min-h-14 w-full px-5 sm:h-16 sm:w-auto sm:px-12 bg-primary text-black text-base sm:text-xl font-extrabold transition-all hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0 active:translate-y-0 hard-shadow-white"
                 >
                   Play now - It&apos;s free
                 </button>
                 <button
                   onClick={handleGoogleSignIn}
-                  className="h-16 px-12 bg-background border-2 border-white text-white text-xl font-extrabold transition-all hover:bg-white hover:text-black"
+                  className="min-h-14 w-full px-5 sm:h-16 sm:w-auto sm:px-12 bg-background border-2 border-white text-base sm:text-xl font-extrabold transition-all hover:bg-white hover:text-black"
                 >
                   Leaderboard
                 </button>

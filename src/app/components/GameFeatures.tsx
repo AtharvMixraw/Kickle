@@ -24,9 +24,9 @@ export default function GameFeatures() {
   ];
 
   return (
-    <section className="py-24 bg-background">
+    <section className="py-14 sm:py-24 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12 border-l-4 border-primary pl-6">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-8 sm:mb-12 border-l-4 border-primary pl-4 sm:pl-6">
           <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tighter">Game<br />Features</h2>
           <p className="text-on-background/60 max-w-xs font-medium text-sm mt-4 md:mt-0 uppercase tracking-wider">
             The ultimate football trivia challenge for true fans.
@@ -37,7 +37,7 @@ export default function GameFeatures() {
           {features.map((feature, index) => (
             <div
               key={index}
-              className={`p-10 border-surface-container-highest transition-colors group ${feature.tile} ${index < 2 ? "border-b-2 md:border-b-0 md:border-r-2" : ""}`}
+              className={`p-6 sm:p-10 border-surface-container-highest transition-colors group ${feature.tile} ${index < 2 ? "border-b-2 md:border-b-0 md:border-r-2" : ""}`}
             >
               <div className={`w-12 h-12 ${feature.iconTile} flex items-center justify-center mb-8 text-2xl`}>
                 {feature.icon}

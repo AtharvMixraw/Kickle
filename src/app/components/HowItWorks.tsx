@@ -23,10 +23,10 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section id="how-it-works" className="py-24 border-t-2 border-surface-container-highest bg-background">
+    <section id="how-it-works" className="py-14 sm:py-24 border-t-2 border-surface-container-highest bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-0 border-2 border-white">
-          <div className="lg:col-span-4 p-12 border-b-2 lg:border-b-0 lg:border-r-2 border-white bg-primary text-black">
+          <div className="lg:col-span-4 p-6 sm:p-12 border-b-2 lg:border-b-0 lg:border-r-2 border-white bg-primary text-black">
             <h2 className="text-5xl font-extrabold tracking-tighter mb-6">How It <br /> Works</h2>
             <p className="font-bold text-sm uppercase tracking-wider mb-8">Master the grid in four simple steps</p>
             <a className="inline-flex items-center gap-2 font-extrabold text-sm border-b-2 border-black pb-1 hover:gap-4 transition-all" href="#">
@@ -38,7 +38,7 @@ export default function HowItWorks() {
             {steps.map((step, index) => (
               <div
                 key={step.number}
-                className={`p-10 border-surface-container-highest ${
+                className={`p-6 sm:p-10 border-surface-container-highest ${
                   index === 0 ? "border-b-2 sm:border-r-2 bg-surface-container" : ""
                 } ${index === 1 ? "border-b-2 bg-background" : ""} ${index === 2 ? "sm:border-r-2 bg-background" : ""} ${index === 3 ? "bg-surface-container" : ""}`}
               >

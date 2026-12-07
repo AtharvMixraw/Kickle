@@ -1,12 +1,10 @@
 "use client";
 
-import { authClient } from "@/lib/auth-client";
 import { LEAGUE_TIERS, type LeagueTier } from "@/lib/league";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import LoadingScreen from "../components/LoadingScreen";
 
 interface LeaderboardEntry {
   id: string;
@@ -19,7 +17,6 @@ interface LeaderboardEntry {
 }
 
 export default function LeaderboardPage() {
-  const { data: session, isPending } = authClient.useSession();
   const router = useRouter();
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
@@ -27,20 +24,17 @@ export default function LeaderboardPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (isPending) return;
-
-    if (!session?.user) {
-      router.push("/");
-      return;
-    }
-
     fetchLeaderboard();
-  }, [session, isPending, router]);
+  }, []);
 
   const fetchLeaderboard = async () => {
     try {
       setLoading(true);
       const res = await fetch("/api/leaderboard");
+      if (res.status === 401) {
+        router.push("/");
+        return;
+      }
       if (!res.ok) throw new Error("Failed to load");
       const data = await res.json();
       setLeaderboard(data.leaderboard);
@@ -53,12 +47,6 @@ export default function LeaderboardPage() {
   };
 
   const myEntry = leaderboard.find((e) => e.id === currentUserId);
-
-  if (isPending || loading) {
-    return <LoadingScreen message="Loading leaderboard" />;
-  }
-
-  if (!session?.user) return null;
 
   const getRankDisplay = (rank: number) => {
     if (rank === 1) return { color: "text-primary", bg: "bg-primary/10 border-primary/40" };
@@ -159,6 +147,12 @@ export default function LeaderboardPage() {
                 );
               })}
             </div>
+          </div>
+        )}
+
+        {loading && !error && (
+          <div className="space-y-3 animate-pulse">
+            {Array.from({ length: 6 }).map((_, index) => <div key={index} className="h-16 rounded-lg bg-white/10" />)}
           </div>
         )}
 

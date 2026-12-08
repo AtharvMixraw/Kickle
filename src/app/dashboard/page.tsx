@@ -12,7 +12,6 @@ import AnonymousResultsModal from "../components/AnonymousResultsModal";
 import SignInPromptModal from "../components/SignInPromptModal";
 import type { Grid, GridCell, CellAnswer, GridSubmission, RowCriteriaType, ColCriteriaType } from "@/types/grid";
 import { getClubMetadata, getCountryMetadata, getAwardMetadata } from "@/lib/grid/constants";
-import Image from "next/image";
 import type { LeagueTier } from "@/lib/league";
 import Link from "next/link";
 

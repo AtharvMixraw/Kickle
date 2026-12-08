@@ -12,6 +12,7 @@ import AnonymousResultsModal from "../components/AnonymousResultsModal";
 import SignInPromptModal from "../components/SignInPromptModal";
 import type { Grid, GridCell, CellAnswer, GridSubmission, RowCriteriaType, ColCriteriaType } from "@/types/grid";
 import { getClubMetadata, getCountryMetadata, getAwardMetadata } from "@/lib/grid/constants";
+import Image from "next/image";
 import type { LeagueTier } from "@/lib/league";
 import Link from "next/link";
 
@@ -504,15 +505,18 @@ export default function DashboardPage() {
                 const rowCrit = rowCriteria[rowIndex];
                 if (!rowCrit) return null;
 
-                const rowIcon =
-                  rowCrit.type === "club"
-                    ? getClubMetadata(rowCrit.value as never).icon
-                    : getAwardMetadata(rowCrit.value as never).icon;
+                const rowIcon = rowCrit.type === "club"
+                  ? getClubMetadata(rowCrit.value as never).icon
+                  : getAwardMetadata(rowCrit.value as never).icon;
 
                 return (
                   <div key={rowIndex} className="grid grid-cols-4 gap-2 sm:gap-3 h-24 sm:h-32 md:h-40">
                     <div className="col-span-1 flex flex-col items-center justify-center bg-gradient-to-br from-white/10 to-white/5 p-2 sm:p-4 rounded-xl border border-white/10 hover:border-[#36e27b]/50 transition-colors backdrop-blur-sm">
-                      <span className="text-2xl sm:text-3xl mb-1">{rowIcon}</span>
+                      {rowCrit.type === "club" && rowIcon ? (
+                        <Image src={rowIcon} alt="" width={40} height={40} className="mb-1 size-8 object-contain sm:size-10" />
+                      ) : (
+                        <span className="text-2xl sm:text-3xl mb-1">{rowIcon}</span>
+                      )}
                       <span className="text-xs sm:text-sm font-bold text-center text-gray-200 line-clamp-2">
                         {rowCrit.type === "award" ? getAwardMetadata(rowCrit.value as never).name : rowCrit.value}
                       </span>

@@ -7,6 +7,7 @@ export type ClubName =
   | "Borussia Dortmund"
   | "Chelsea"
   | "Inter Miami"
+  | "Inter Milan"
   | "Juventus"
   | "Liverpool"
   | "Napoli"

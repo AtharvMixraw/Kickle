@@ -1,85 +1,90 @@
 import type { ClubMetadata, CountryMetadata, AwardMetadata, ClubName, CountryName, AwardName } from "@/types/grid";
 
-// Club metadata with colors and icons
+// Club metadata with colors and logo assets.
 export const CLUBS: Record<ClubName, ClubMetadata> = {
   "Arsenal": {
     name: "Arsenal",
-    icon: "🔴",
+    icon: "/football_logos/arsenal.svg",
     color: "#EF0107"
   },
   "Atletico Madrid": {
     name: "Atletico Madrid",
-    icon: "🔴⚪",
+    icon: "",
     color: "#C8102E"
   },
   "Bayern Munich": {
     name: "Bayern Munich",
-    icon: "🔴",
+    icon: "/football_logos/bayern.svg",
     color: "#DC052D"
   },
   "Barcelona": {
     name: "Barcelona",
-    icon: "🔴🔵",
+    icon: "/football_logos/fcb.svg",
     color: "#A50044"
   },
   "Borussia Dortmund": {
     name: "Borussia Dortmund",
-    icon: "🟡",
+    icon: "",
     color: "#FDE100"
   },
   "Chelsea": {
     name: "Chelsea",
-    icon: "🔵",
+    icon: "/football_logos/chelsea.svg",
     color: "#034694"
   },
   "Inter Miami": {
     name: "Inter Miami",
-    icon: "👚",
+    icon: "/football_logos/inter-miami.svg",
     color: "#F7B5CD"
+  },
+  "Inter Milan": {
+    name: "Inter Milan",
+    icon: "/football_logos/inter-milan.svg",
+    color: "#0068A8"
   },
   "Juventus": {
     name: "Juventus",
-    icon: "⚫⚪",
+    icon: "",
     color: "#000000"
   },
   "Liverpool": {
     name: "Liverpool",
-    icon: "🔴",
+    icon: "/football_logos/liverpool.svg",
     color: "#C8102E"
   },
   "Napoli": {
     name: "Napoli",
-    icon: "🔵",
+    icon: "",
     color: "#008CCE"
   },
   "Manchester City": {
     name: "Manchester City",
-    icon: "🔵",
+    icon: "/football_logos/manchester-city.svg",
     color: "#6CABDD"
   },
   "Manchester United": {
     name: "Manchester United",
-    icon: "🔴",
+    icon: "/football_logos/manchester-united.svg",
     color: "#DA291C"
   },
   "Milan": {
     name: "Milan",
-    icon: "🔴⚫",
+    icon: "/football_logos/ac-milan.svg",
     color: "#FB090B"
   },
   "Paris Saint-Germain": {
     name: "Paris Saint-Germain",
-    icon: "🔵🔴",
+    icon: "/football_logos/psg.svg",
     color: "#004170"
   },
   "Real Madrid": {
     name: "Real Madrid",
-    icon: "⚪",
+    icon: "/football_logos/real-madrid.svg",
     color: "#FFFFFF"
   },
   "Tottenham Hotspur": {
     name: "Tottenham Hotspur",
-    icon: "⚪",
+    icon: "",
     color: "#132257"
   }
 };

@@ -47,6 +47,8 @@ const PLAYER_PROFILES: PlayerProfile[] = [
   { name: "Rafael Leao", clubs: ["Milan"], countries: ["Portugal"], awards: ["La Liga"] },
   { name: "Victor Osimhen", clubs: ["Napoli"], countries: ["France"], awards: ["La Liga"] },
   { name: "Edin Dzeko", clubs: ["Manchester City", "Inter Miami"], countries: ["Croatia"], awards: ["Premier League"] },
+  { name: "Wesley Sneijder", clubs: ["Inter Milan"], countries: ["Netherlands"], awards: ["UCL"] },
+  { name: "Javier Zanetti", clubs: ["Inter Milan"], countries: ["Argentina"], awards: ["UCL"] },
   { name: "Andriy Shevchenko", clubs: ["Milan", "Chelsea"], countries: ["Ukraine"], awards: ["Ballon d'Or", "UCL", "Premier League"] },
   { name: "Petr Cech", clubs: ["Chelsea", "Arsenal"], countries: ["Czechia"], awards: ["UCL", "Premier League"] },
   { name: "Oleksandr Zinchenko", clubs: ["Manchester City", "Arsenal"], countries: ["Ukraine"], awards: ["Premier League"] },

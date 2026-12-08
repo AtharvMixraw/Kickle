@@ -1,9 +1,15 @@
+import Image from "next/image";
+
 interface GridPreviewProps {
   compact?: boolean;
 }
 
 export default function GridPreview({ compact = false }: GridPreviewProps) {
-  const colHeaders = ["Real Madrid", "Man City", "🏆 UCL"];
+  const colHeaders = [
+    { name: "Real Madrid", logo: "/football_logos/real-madrid.svg" },
+    { name: "Man City", logo: "/football_logos/manchester-city.svg" },
+    { name: "🏆 UCL" },
+  ];
   const rowHeaders = ["Brazil 🇧🇷", "France 🇫🇷", "Ballon d'Or"];
   const cells = [
     ["", "Ederson", "Marcelo"],
@@ -15,13 +21,15 @@ export default function GridPreview({ compact = false }: GridPreviewProps) {
     <div className={`w-full ${compact ? "max-w-sm" : "max-w-md"} aspect-square bg-background border-4 border-white p-4`}>
       <div className="grid grid-cols-4 gap-2 h-full">
         <div className="col-start-2 flex items-center justify-center bg-surface-container-highest text-[8px] font-bold uppercase text-on-background/60 p-1 text-center">
-          {colHeaders[0]}
+          <Image src={colHeaders[0].logo!} alt="" width={20} height={20} className="mb-1 size-5 object-contain" />
+          {colHeaders[0].name}
         </div>
         <div className="flex items-center justify-center bg-surface-container-highest text-[8px] font-bold uppercase text-on-background/60 p-1 text-center">
-          {colHeaders[1]}
+          <Image src={colHeaders[1].logo!} alt="" width={20} height={20} className="mb-1 size-5 object-contain" />
+          {colHeaders[1].name}
         </div>
         <div className="flex items-center justify-center bg-surface-container-highest text-[8px] font-bold uppercase text-on-background/60 p-1 text-center">
-          {colHeaders[2]}
+          {colHeaders[2].name}
         </div>
 
         {rowHeaders.map((rowHeader, rowIndex) => (
